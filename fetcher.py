@@ -36,6 +36,15 @@ class UlyssesFetcher:
         queue = self.__sheet_queue
         if not queue:
             print("Done with all sheets!")
+            message = QMessageBox()
+            message.setWindowTitle("Done!")
+            message.setText("Successfully exported all sheets")
+            message.exec()
+
+            instance = QApplication.instance()
+            if instance:
+                QTimer.singleShot(1000, instance.quit) 
+
             return
         else: 
             next_sheet = queue.pop(0)
